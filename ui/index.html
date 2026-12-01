@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <title>Document Workflow</title>
+    <link rel="stylesheet" href="/src/mcp-app.css" />
+  </head>
+  <body>
+    <div id="mount" class="dw-app" aria-live="polite">
+      <header class="dw-header">
+        <div class="dw-brand">
+          <span class="dw-brand-mark">DW</span>
+          <div>
+            <p class="dw-brand-name">DocWorkflow</p>
+            <p class="dw-brand-tag">MCP App proof of concept</p>
+          </div>
+        </div>
+        <fieldset class="dw-role" aria-label="Acting role">
+          <legend>Role</legend>
+          <label><input type="radio" name="role" value="analyst" checked /> Analyst</label>
+          <label><input type="radio" name="role" value="manager" /> Manager</label>
+          <label><input type="radio" name="role" value="publisher" /> Publisher</label>
+        </fieldset>
+      </header>
+
+      <div class="dw-toolbar">
+        <label class="dw-filter">
+          Status
+          <select id="filter-status">
+            <option value="">All</option>
+            <option value="draft">draft</option>
+            <option value="ready_for_review">ready_for_review</option>
+            <option value="reviewed">reviewed</option>
+            <option value="published">published</option>
+          </select>
+        </label>
+        <label class="dw-filter">
+          Type
+          <select id="filter-type">
+            <option value="">All</option>
+            <option value="report">report</option>
+            <option value="memo">memo</option>
+            <option value="policy">policy</option>
+            <option value="other">other</option>
+          </select>
+        </label>
+        <button type="button" id="btn-refresh" class="dw-btn">Refresh list</button>
+        <button type="button" id="btn-new" class="dw-btn dw-btn-primary">New draft</button>
+      </div>
+
+      <div class="dw-layout">
+        <aside class="dw-list-panel">
+          <h2>Documents</h2>
+          <ul id="doc-list" class="dw-list"></ul>
+        </aside>
+        <main class="dw-detail-panel" id="detail">
+          <p class="dw-empty">Select a document or refresh the list.</p>
+        </main>
+      </div>
+
+      <dialog id="new-draft-dialog" class="dw-dialog">
+        <form id="new-draft-form" method="dialog" class="dw-dialog-form">
+          <h3>New draft document</h3>
+          <p class="dw-dialog-hint">Requires the <strong>Analyst</strong> role.</p>
+          <label>
+            Title
+            <input type="text" id="new-draft-title" required placeholder="Document title" />
+          </label>
+          <label>
+            Author
+            <input type="text" id="new-draft-author" value="Analyst" required />
+          </label>
+          <label>
+            Type
+            <select id="new-draft-type">
+              <option value="memo">memo</option>
+              <option value="report">report</option>
+              <option value="policy">policy</option>
+              <option value="other">other</option>
+            </select>
+          </label>
+          <label>
+            Content (optional)
+            <textarea id="new-draft-content" class="dw-content" rows="3"></textarea>
+          </label>
+          <div class="dw-dialog-actions">
+            <button type="button" id="new-draft-cancel" class="dw-btn">Cancel</button>
+            <button type="submit" id="new-draft-submit" class="dw-btn dw-btn-primary">Create draft</button>
+          </div>
+        </form>
+      </dialog>
+
+      <p id="dw-error" class="dw-error" hidden></p>
+    </div>
+    <script type="module" src="/src/mcp-app.ts"></script>
+  </body>
+</html>

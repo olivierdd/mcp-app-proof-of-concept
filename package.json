@@ -1,0 +1,33 @@
+{
+  "name": "mcp-app-proof-of-concept",
+  "version": "1.0.0",
+  "description": "Document workflow MCP server with MCP App UI (Claude Desktop demo)",
+  "type": "module",
+  "packageManager": "pnpm@12.25.1",
+  "scripts": {
+    "build:ui": "vite build && node scripts/inline-mcp-app.mjs",
+    "build": "pnpm build:ui",
+    "start": "tsx src/server.ts",
+    "start:stdio": "tsx src/stdio.ts",
+    "stdio": "tsx src/stdio.ts",
+    "dev:ui": "vite",
+    "test": "vitest run"
+  },
+  "keywords": ["mcp", "mcp-apps", "document-workflow"],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "@modelcontextprotocol/ext-apps": "^2.0.4",
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "express": "^5.3.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.6",
+    "@types/node": "^26.6.11",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.0",
+    "vitest": "^5.1.2"
+  }
+}

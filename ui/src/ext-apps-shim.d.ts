@@ -1,0 +1,1 @@
+declare const __EXT_APPS_CDN__: string;
